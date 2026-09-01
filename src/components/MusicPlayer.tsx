@@ -3,7 +3,13 @@ import { Pause, Play } from "lucide-react";
 import anthem from "@/assets/anthem.m4a";
 
 /** Local background audio with a play/pause control. */
-export function MusicPlayer({ label }: { label: string }) {
+export function MusicPlayer({
+  labelOn,
+  labelOff,
+}: {
+  labelOn: string;
+  labelOff: string;
+}) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -38,11 +44,11 @@ export function MusicPlayer({ label }: { label: string }) {
       <button
         type="button"
         onClick={toggle}
-        aria-label={label}
+        aria-label={playing ? labelOff : labelOn}
         className="glass-panel flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-foreground transition-transform hover:scale-105"
       >
         {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-        <span className="hidden sm:inline">{label}</span>
+        <span className="hidden sm:inline">{playing ? labelOn : labelOff}</span>
       </button>
     </>
   );
