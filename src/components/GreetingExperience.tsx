@@ -15,13 +15,13 @@ import { supabase } from "@/lib/supabase";
 import { CONTENT, LANGS, type Lang } from "@/lib/i18n";
 import { Particles } from "@/components/Particles";
 import { MusicPlayer } from "@/components/MusicPlayer";
-import cover from "@/assets/cover-35.png";
-import heroBg from "@/assets/hero-flag.png";
-import gal1 from "@/assets/gal1.png";
-import gal2 from "@/assets/gal2.png";
-import gal3 from "@/assets/gal3.png";
-import gal4 from "@/assets/gal4.png";
-import gal5 from "@/assets/gal5.png";
+import cover from "@/assets/cover-35.jpg";
+import heroBg from "@/assets/hero-flag.jpg";
+import gal1 from "@/assets/gal1.jpg";
+import gal2 from "@/assets/gal2.jpg";
+import gal3 from "@/assets/gal3.jpg";
+import gal4 from "@/assets/gal4.jpg";
+import gal5 from "@/assets/gal5.jpg";
 
 const GALLERY = [gal1, gal2, gal3, gal4, gal5];
 
