@@ -56,7 +56,7 @@ export function GreetingExperience({
 
       {/* Fixed controls */}
       <div className="fixed top-4 right-4 z-40 flex items-center gap-2">
-        <MusicPlayer label={t.musicOn} />
+        <MusicPlayer labelOn={t.musicOn} labelOff={t.musicOff} />
         <div className="glass-panel flex h-11 items-center gap-1 rounded-full px-1.5">
           {LANGS.map((l) => (
             <button
