@@ -1,46 +1,40 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
+import anthem from "@/assets/anthem.m4a";
 
-const VIDEO_ID = "oBxopeWP22w";
-
-/** Muted YouTube audio autoplay with a play/pause + unmute control. */
+/** Local background audio with a play/pause control. */
 export function MusicPlayer({ label }: { label: string }) {
-  const frameRef = useRef<HTMLIFrameElement>(null);
-  const [playing, setPlaying] = useState(true);
-
-  const post = (func: string, args: unknown[] = []) => {
-    frameRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: "command", func, args }),
-      "*",
-    );
-  };
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const t = setTimeout(() => post("playVideo"), 1200);
-    return () => clearTimeout(t);
+    // Browsers block autoplay with sound until the user interacts with the
+    // page, so we just try a muted-less play() and quietly fall back to
+    // "paused" if it's rejected — the button lets them start it manually.
+    const el = audioRef.current;
+    if (!el) return;
+    el.volume = 0.55;
+    el.play()
+      .then(() => setPlaying(true))
+      .catch(() => setPlaying(false));
   }, []);
 
   const toggle = () => {
+    const el = audioRef.current;
+    if (!el) return;
     if (playing) {
-      post("pauseVideo");
+      el.pause();
       setPlaying(false);
     } else {
-      post("unMute");
-      post("setVolume", [55]);
-      post("playVideo");
-      setPlaying(true);
+      el.play()
+        .then(() => setPlaying(true))
+        .catch(() => setPlaying(false));
     }
   };
 
   return (
     <>
-      <iframe
-        ref={frameRef}
-        title="Background music"
-        className="pointer-events-none absolute h-px w-px opacity-0"
-        src={`https://www.youtube.com/embed/${VIDEO_ID}?enablejsapi=1&autoplay=1&mute=1&loop=1&controls=0&playlist=${VIDEO_ID}`}
-        allow="autoplay; encrypted-media"
-      />
+      <audio ref={audioRef} src={anthem} loop preload="auto" />
       <button
         type="button"
         onClick={toggle}
